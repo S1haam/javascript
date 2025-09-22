@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Basics Demo</title>
+  </head>
+  <body>
+    <!-- Elements we will manipulate -->
+    <h1 id="myH1">Hello by hand i changed</h1>
+    <h1 id="myOtherH1">the second h1</h1>
+    <h2 class="myClass">I am an H2 with a class</h2>
+    
+    <script>
+      // 
+      // 1. Selecting elements by tag name
+      // 
+      let allH1s = document.getElementsByTagName("h1");
+      allH1s[0].style.color = "blue";   // First H1 becomes blue
+      allH1s[1].style.color = "yellow"; // Second H1 becomes yellow
+
+      // 
+      // 2. Changing the body background
+      //
+      document.body.style.backgroundColor = "black"; // Page background turns black
+
+      //
+      // 3. innerHTML (can add HTML, not just text)
+      // 
+      allH1s[0].innerHTML = "<em>Changed with innerHTML!</em>"; // Italic text inserted
+
+      // 
+      // 4. removeChild() – remove an element
+      // 
+      let parent = document.body;
+      parent.removeChild(allH1s[1]); // Removes the second H1 from the page
+
+      // 
+      // 5. replaceChild() – replace one element with another
+      // 
+      let h2 = document.querySelector("h2"); // Select the H2 element
+      let newPara = document.createElement("p"); // Create a new <p>
+      newPara.textContent = "This paragraph replaced the H2!";
+      parent.replaceChild(newPara, h2); // Replace H2 with paragraph
+
+      // 
+      // 6. insertBefore() – insert element before another
+      // 
+      let newDiv = document.createElement("div"); // Create new <div>
+      newDiv.textContent = "I was inserted before the first H1!";
+      parent.insertBefore(newDiv, allH1s[0]); // Insert before the first H1
+
+      // 
+      // 7. getElementsByClassName()
+      // 
+      let classEls = document.getElementsByClassName("myClass");
+      console.log(classEls); // Logs elements with class "myClass" (H2 before it was replaced)
+
+      // 
+      // 8. querySelector() – gets the first match
+      // 
+      let firstH1 = document.querySelector("h1"); // Finds first <h1>
+      console.log("QuerySelector first h1:", firstH1.textContent);
+
+      // 
+      // 9. querySelectorAll() – gets all matches
+      // 
+      let allEls = document.querySelectorAll("h1, p"); // Find all h1 and p tags
+      allEls.forEach(el => console.log("QuerySelectorAll:", el.textContent));
+    </script>
+  </body>
+</html>
