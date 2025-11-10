@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session Storage Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input {
+      padding: 8px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    p {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Session Storage Demo</h1>
+
+  <input type="text" id="username" placeholder="Enter your name">
+  <div>
+    <button id="saveBtn">Save Name</button>
+    <button id="showBtn">Show Name</button>
+    <button id="clearBtn">Clear Name</button>
+  </div>
+
+  <p id="display"></p>
+
+  <script>
+    const input = document.getElementById("username");
+    const saveBtn = document.getElementById("saveBtn");
+    const showBtn = document.getElementById("showBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const display = document.getElementById("display");
+
+    // Save data in session storage
+    saveBtn.addEventListener("click", () => {
+      const name = input.value.trim();
+      if (name) {
+        sessionStorage.setItem("username", name);
+        display.textContent = `✅ Name "${name}" saved in Session Storage!`;
+        input.value = "";
+      } else {
+        display.textContent = "⚠️ Please enter a name first!";
+      }
+    });
+
+    // Show saved data
+    showBtn.addEventListener("click", () => {
+      const storedName = sessionStorage.getItem("username");
+      if (storedName) {
+        display.textContent = `👋 Welcome, ${storedName}! (stored for this session)`;
+      } else {
+        display.textContent = "❌ No name found in this session.";
+      }
+    });
+
+    // Clear saved data
+    clearBtn.addEventListener("click", () => {
+      sessionStorage.removeItem("username");
+      display.textContent = "🗑️ Name removed from Session Storage.";
+    });
+
+    // Auto display if value exists
+    window.addEventListener("load", () => {
+      const storedName = sessionStorage.getItem("username");
+      if (storedName) {
+        display.textContent = `👋 Welcome again, ${storedName}!`;
+      }
+    });
+  </script>
+
+</body>
+</html>

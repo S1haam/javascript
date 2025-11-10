@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cookie Example</title>
+</head>
+<body>
+  <h2>Set and Get Cookies Example</h2>
+
+  <input type="text" id="username" placeholder="Enter your name">
+  <button id="saveBtn">Save Cookie</button>
+  <button id="showBtn">Show Cookie</button>
+  <p id="output"></p>
+
+  <script>
+    // Function to set a cookie
+    function setCookie(name, value, days) {
+      const date = new Date();
+      date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+      const expires = "expires=" + date.toUTCString();
+      document.cookie = `${name}=${value}; ${expires}; path=/`;
+    }
+
+    // Function to get a cookie by name
+    function getCookie(name) {
+      const cookies = document.cookie.split("; ");
+      for (let cookie of cookies) {
+        const [key, val] = cookie.split("=");
+        if (key === name) return val;
+      }
+      return "";
+    }
+
+    // Save cookie
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const name = document.getElementById("username").value.trim();
+      if (name) {
+        setCookie("username", name, 7); // expires in 7 days
+        document.getElementById("output").textContent = `✅ Saved name: ${name}`;
+      } else {
+        document.getElementById("output").textContent = "⚠️ Please enter a name.";
+      }
+    });
+
+    // Show cookie
+    document.getElementById("showBtn").addEventListener("click", () => {
+      const name = getCookie("username");
+      if (name) {
+        document.getElementById("output").textContent = `👋 Welcome back, ${name}!`;
+      } else {
+        document.getElementById("output").textContent = "❌ No cookie found.";
+      }
+    });
+  </script>
+</body>
+</html>

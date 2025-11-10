@@ -1,0 +1,64 @@
+:root{
+  --card-padding: 28px;
+  --radius: 12px;
+}
+
+/* Page layout + smooth background transitions */
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  transition: background 700ms ease, color 400ms ease;
+  color: #fff;
+}
+
+/* Card that holds quote */
+.card{
+  max-width:720px;
+  width:90%;
+  padding:var(--card-padding);
+  background: rgba(0,0,0,0.18);
+  border-radius:var(--radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.quote {
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  margin: 0 0 10px 0;
+  line-height:1.4;
+}
+
+.author {
+  text-align:right;
+  font-style:italic;
+  margin-bottom: 16px;
+  opacity:0.95;
+}
+
+.controls {
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+}
+
+button {
+  padding:8px 12px;
+  border-radius:8px;
+  border: none;
+  cursor:pointer;
+  background: rgba(255,255,255,0.12);
+  color: inherit;
+  font-weight:600;
+  transition: transform 120ms ease, background 200ms;
+}
+button:active { transform: translateY(1px) }
+
+/* Fade animation classes for smooth text change */
+.fade-out { opacity:0; transform: translateY(8px); transition: opacity 220ms, transform 220ms; }
+.fade-in { opacity:1; transform: translateY(0); transition: opacity 350ms, transform 350ms; }
+
+/* small caption */
+.small { font-size:0.85rem; opacity:0.9; margin-top:12px; }

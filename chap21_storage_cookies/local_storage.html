@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Storage Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input {
+      padding: 8px;
+      font-size: 1rem;
+      margin: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    p {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Local Storage Demo</h1>
+
+  <input type="text" id="username" placeholder="Enter your name" />
+  <div>
+    <button id="saveBtn">Save Name</button>
+    <button id="showBtn">Show Name</button>
+    <button id="deleteBtn">Delete Name</button>
+  </div>
+
+  <p id="display"></p>
+
+  <script>
+    // Get elements
+    const input = document.getElementById("username");
+    const saveBtn = document.getElementById("saveBtn");
+    const showBtn = document.getElementById("showBtn");
+    const deleteBtn = document.getElementById("deleteBtn");
+    const display = document.getElementById("display");
+
+    // Save name to localStorage
+    saveBtn.addEventListener("click", () => {
+      const name = input.value.trim();
+      if (name) {
+        localStorage.setItem("username", name);
+        display.textContent = `✅ Saved "${name}" to Local Storage!`;
+        input.value = "";
+      } else {
+        display.textContent = "⚠️ Please enter a name first!";
+      }
+    });
+
+    // Show name from localStorage
+    showBtn.addEventListener("click", () => {
+      const storedName = localStorage.getItem("username");
+      if (storedName) {
+        display.textContent = `👋 Welcome back, ${storedName}!`;
+      } else {
+        display.textContent = "❌ No name found in Local Storage.";
+      }
+    });
+
+    // Delete name from localStorage
+    deleteBtn.addEventListener("click", () => {
+      localStorage.removeItem("username");
+      display.textContent = "🗑️ Name removed from Local Storage.";
+    });
+
+    // Automatically show saved name on page load
+    window.addEventListener("load", () => {
+      const storedName = localStorage.getItem("username");
+      if (storedName) {
+        display.textContent = `👋 Welcome back, ${storedName}!`;
+      }
+    });
+  </script>
+</body>
+</html>

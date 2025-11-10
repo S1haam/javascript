@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Events Examples</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+      }
+
+      button,
+      input,
+      select {
+        margin: 10px 0;
+        padding: 10px;
+        font-size: 16px;
+      }
+
+      #output {
+        margin-top: 20px;
+        padding: 10px;
+        background: #f5f5f5;
+        border: 1px solid #ccc;
+        min-height: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>JavaScript Events Demonstration</h1>
+
+    <!-- Mouse Event -->
+    <button id="clickBtn">Click Me</button>
+
+    <!-- Keyboard Event -->
+    <input id="keyInput" placeholder="Type something here" />
+
+    <!-- Focus and Blur Events -->
+    <input
+      id="focusInput"
+      placeholder="Click here to focus and then click away"
+    />
+
+    <!-- Change Event -->
+    <select id="colorSelect">
+      <option value="">Choose a color</option>
+      <option value="red">Red</option>
+      <option value="green">Green</option>
+      <option value="blue">Blue</option>
+    </select>
+
+    <!-- Form Events -->
+    <form id="exampleForm">
+      <input type="text" placeholder="Enter your name" required />
+      <input type="submit" value="Submit Form" />
+      <input type="reset" value="Reset Form" />
+    </form>
+
+    <!-- Output area -->
+    <div id="output">Event messages will appear here.</div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
